@@ -1,19 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <!-- BS5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css">
 </head>
-<body>
-    
-    <h1>Registrar empleado</h1>
 
-    <form method="post">
-        {{form}}
-        {% csrf_token %}
-        <input type="submit">
-    </form>
+<body class="container">
+
+    <div class="alert alert-info display-5 text-center my-5">
+        Agregar empleados 👨
+    </div>
+
+    <div class="row justify-content-center">
+        <form method="post" class="col-6 card p-4">
+            {{form.as_p}}
+            {% csrf_token %}
+            <input type="submit" class="btn btn-primary mt-3">
+        </form>
+    </div>
 
 </body>
+
 </html>

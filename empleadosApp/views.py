@@ -19,13 +19,30 @@ def crearEmpleados(request):
     if request.method == "POST":
         form = EmpleadoRegistroForm(request.POST)
         if form.is_valid():
-            print("Formulario valido")
-            print("Nombre: ", form.cleaned_data['nombre'])
-            print("Email: ", form.cleaned_data['email'])
-            print("Telefono: ", form.cleaned_data['telefono'])
             form.save()
             form = EmpleadoRegistroForm()
             return HttpResponseRedirect(reverse('empleadoData'))
 
     data = {'form' : form}
     return render(request, 'empleadosApp/registroEmpleado.html',data)
+
+def editarEmpleados(request, id):
+
+    empleado = Empleado.objects.get(id=id)
+    form = EmpleadoRegistroForm(instance=empleado)
+
+    if request.method == "POST":
+        form = EmpleadoRegistroForm(request.POST, instance=empleado)
+        if form.is_valid():
+            form.save()
+            form = EmpleadoRegistroForm()
+            return HttpResponseRedirect(reverse('empleadoData'))
+
+    data = {'form' : form}
+    return render(request, 'empleadosApp/registroEmpleado.html',data)
+
+def eliminarEmpleado(request, id):
+    empleado = Empleado.objects.get(id=id)
+    empleado.delete()
+    return HttpResponseRedirect(reverse('empleadoData'))
+    
