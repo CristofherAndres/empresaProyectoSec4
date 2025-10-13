@@ -20,6 +20,6 @@ from empleadosApp.views import empleadoData, crearEmpleados
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('empleados/', empleadoData),
+    path('empleados/', empleadoData, name="empleadoData"),
     path('crearEmpleados/', crearEmpleados),
 ]
